@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly Fitness Planner</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="script.js" />
+
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">W</div>
+        <h1>Weekly Fitness Planner</h1>
+        <span id="headerDate"></span>
+    </header>
+
+    <div class="main-wrapper">
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('overview', this)">Week overview</button>
+            <button class="tab" onclick="switchTab('workout', this)">Workout plan</button>
+            <button class="tab" onclick="switchTab('diet', this)">Diet plan</button>
+            <button class="tab" onclick="switchTab('checklist', this)">Daily checklist</button>
+            <button class="tab" onclick="switchTab('calendar', this)">Monthly calendar</button>
+        </div>
+
+        <!-- OVERVIEW -->
+        <div id="overview" class="panel active">
+            <div class="weekly-stats">
+                <div class="stat-card">
+                    <div class="stat-num">6</div>
+                    <div class="stat-lbl">Workout days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">2,150</div>
+                    <div class="stat-lbl">Avg kcal / day</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num green">160g</div>
+                    <div class="stat-lbl">Daily protein</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">1</div>
+                    <div class="stat-lbl">Rest days</div>
+                </div>
+            </div>
+            <div class="day-grid" id="dayGrid"></div>
+            <div id="dayDetail"></div>
+        </div>
+
+        <!-- WORKOUT -->
+        <div id="workout" class="panel">
+            <div id="workoutContent"></div>
+        </div>
+
+        <!-- DIET -->
+        <div id="diet" class="panel">
+            <div class="weekly-stats">
+                <div class="stat-card">
+                    <div class="stat-num">2,150</div>
+                    <div class="stat-lbl">Calories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num green">160g</div>
+                    <div class="stat-lbl">Protein</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num amber">220g</div>
+                    <div class="stat-lbl">Carbs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num blue">65g</div>
+                    <div class="stat-lbl">Fat</div>
+                </div>
+            </div>
+            <div id="dietContent"></div>
+        </div>
+
+        <!-- DAILY CHECKLIST -->
+        <div id="checklist" class="panel">
+            <div class="checklist-header">
+                <div>
+                    <div class="checklist-title" id="checklistTitle"></div>
+                    <div class="checklist-sub">Tick each item as you complete it</div>
+                </div>
+                <div class="checklist-progress-wrap">
+                    <div class="checklist-progress-label">
+                        <span id="checkDone">0</span> / <span id="checkTotal">0</span> done
+                    </div>
+                    <div class="checklist-progress-bar">
+                        <div class="checklist-progress-fill" id="checkFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cl-day-tabs" id="clDayTabs"></div>
+
+            <div class="cl-section">
+                <div class="cl-section-label">Workout exercises</div>
+                <div id="workoutChecklist"></div>
+            </div>
+
+            <div class="cl-section">
+                <div class="cl-section-label">Meals &amp; nutrition</div>
+                <div id="mealChecklist"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetChecklist()">Reset checklist</button>
+        </div>
+
+        <!-- MONTHLY CALENDAR -->
+        <div id="calendar" class="panel">
+            <div class="cal-nav">
+                <button class="cal-nav-btn" onclick="changeMonth(-1)">&#8592;</button>
+                <div class="cal-month-title" id="calMonthTitle"></div>
+                <button class="cal-nav-btn" onclick="changeMonth(1)">&#8594;</button>
+            </div>
+
+            <div class="cal-legend">
+                <span class="legend-item"><span class="legend-dot workout-dot"></span>Workout</span>
+                <span class="legend-item"><span class="legend-dot rest-dot"></span>Rest</span>
+                <span class="legend-item"><span class="legend-dot cardio-dot"></span>Cardio</span>
+                <span class="legend-item"><span class="legend-dot completed-dot"></span>Completed</span>
+                <span class="legend-item"><span class="legend-dot missed-dot"></span>Missed</span>
+            </div>
+
+            <div class="cal-grid-header">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-stats" id="calStats"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
